@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>BREACH // Sector 7</title>
+  <style>
+    :html,body{width:100%;height:100%;overflow:hidden}*{box-sizing:border-box}body{margin:0;background:#090b0c;color:#eef4ef;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;touch-action:none}canvas{display:block;width:100vw;height:100vh;cursor:crosshair}.hud{position:fixed;inset:0;pointer-events:none}.topbar{position:absolute;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-start}.brand{font-weight:900;font-size:14px;letter-spacing:5px}.brand b{color:#b6ff3b}.mission{text-align:right}.mission h2{margin:0;font-size:13px;letter-spacing:3px}.mission span{display:block;margin-top:5px;color:#aeb5b0;font-size:10px;letter-spacing:2px}.ammo{position:absolute;bottom:30px;left:34px}.ammo strong{font-size:44px;font-weight:900;line-height:.8}.ammo span{color:#aeb5b0;font-size:12px;margin-left:8px}.health{position:absolute;bottom:30px;right:34px;width:170px}.health label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;margin-bottom:7px}.bar{height:5px;background:#242927}.fill{height:100%;background:#b6ff3b;transition:width .15s}.crosshair{position:absolute;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%)}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#eaffc4}.crosshair:before{width:20px;height:2px;left:6px;top:15px}.crosshair:after{width:2px;height:20px;left:15px;top:6px}.levelcard{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;transition:.25s}.levelcard.hidden{opacity:0;transform:translate(-50%,-42%);pointer-events:none}.levelcard h1{font-size:54px;letter-spacing:12px;margin:0 0 10px;text-shadow:0 3px 18px #000}.levelcard p{font-size:12px;letter-spacing:4px;color:#d4ddd6}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,9,9,.72);pointer-events:auto}.overlay.hidden{display:none}.panel{text-align:center;border:1px solid #4b554f;padding:38px 58px;background:rgba(10,13,12,.92);box-shadow:0 20px 80px #000}.panel h1{font-size:48px;letter-spacing:10px;margin:0}.panel p{color:#aab3ad;font-size:12px;letter-spacing:3px}.panel button{margin-top:18px;border:1px solid #b6ff3b;background:#b6ff3b;color:#10130f;padding:13px 28px;font-weight:900;letter-spacing:2px;pointer-events:auto}.touch{display:none}.joystick{position:absolute;left:24px;bottom:24px;width:120px;height:120px;border:1px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:auto}.knob{position:absolute;width:46px;height:46px;border-radius:50%;left:37px;top:37px;background:rgba(182,255,59,.23);border:1px solid rgba(182,255,59,.7)}.firebtn{position:absolute;right:26px;bottom:38px;width:82px;height:82px;border:1px solid rgba(255,255,255,.35);border-radius:50%;pointer-events:auto;color:#fff;text-align:center;line-height:82px;font-size:11px;letter-spacing:2px;background:rgba(20,24,22,.5)}@media(max-width:800px),(pointer:coarse){.touch{display:block}.topbar{top:14px;left:16px;right:16px}.ammo{left:155px;bottom:25px}.health{right:16px;bottom:96px;width:120px}.levelcard h1{font-size:36px}.panel{padding:28px 20px}.panel h1{font-size:36px}.brand{font-size:11px}.mission h2{font-size:10px}}
+  </style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="hud">
+  <div class="topbar"><div class="brand">BREACH <b>//</b> 07</div><div class="mission"><h2 id="objective">CLEAR THE SECTOR</h2><span id="levelName">LEVEL 01 — WAREHOUSE</span></div></div>
+  <div class="crosshair"></div>
+  <div class="ammo"><strong id="ammo">12</strong><span>/ 48</span></div>
+  <div class="health"><label><b>VITALS</b><span id="hpText">100</span></label><div class="bar"><div id="hp" class="fill" style="width:100%"></div></div></div>
+  <div id="levelcard" class="levelcard"><h1 id="levelnum">LEVEL 01</h1><p id="leveltag">INSERTION COMPLETE</p></div>
+  <div id="overlay" class="overlay"><div class="panel"><h1 id="overTitle">BREACH</h1><p id="overText">ELIMINATE ALL HOSTILES</p><button id="startBtn">BEGIN OPERATION</button></div></div>
+  <div class="touch" id="touch"><div id="joystick" class="joystick"><div id="knob" class="knob"></div></div><div id="fire" class="firebtn">FIRE</div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
